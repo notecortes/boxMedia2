@@ -1,0 +1,6 @@
+{
+  "summary":  "Plan completo de producto, diseño editorial cine oscuro/claro, arquitectura multimedia (películas, series, libros, música y videojuegos), integración con APIs reales abiertas + TMDB opcional, IA de recomendaciones con Firebase AI Logic, sincronización en la nube con Firestore + backup JSON local, notificaciones de estrenos y suite de pruebas de rendimiento con Robolectric para boxMedia.",
+  "updatedAt":  "2026-12-23T09:09:08.377618819Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

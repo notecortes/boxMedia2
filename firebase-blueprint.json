@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "LibraryEntry": {
+      "title": "LibraryEntry",
+      "description": "A user-saved movie, series, book, music album, or video game with watchlist status, recommendation context, personal notes, progress, and release alert flags.",
+      "type": "object",
+      "properties": {
+        "mediaId": {
+          "type": "string",
+          "description": "Canonical external media identifier (e.g. movie_550, series_82, book_OL123W)."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["MOVIE", "SERIES", "BOOK", "MUSIC", "GAME"],
+          "description": "Media format category."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the media item."
+        },
+        "creator": {
+          "type": "string",
+          "description": "Director, showrunner, author, artist, or studio."
+        },
+        "overview": {
+          "type": "string",
+          "description": "Synopsis or editorial summary."
+        },
+        "releaseYear": {
+          "type": "string",
+          "description": "Release year or short date label."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "High-resolution cover or poster URL."
+        },
+        "backdropUrl": {
+          "type": "string",
+          "description": "Wide banner or backdrop image URL."
+        },
+        "trailerUrl": {
+          "type": "string",
+          "description": "Direct YouTube trailer or preview link."
+        },
+        "communityRating": {
+          "type": "number",
+          "description": "External aggregate rating on a 0 to 10 scale."
+        },
+        "genres": {
+          "type": "array",
+          "description": "Bounded list of genre labels (max 12)."
+        },
+        "platforms": {
+          "type": "array",
+          "description": "Bounded list of streaming services or stores where this item is available (max 20)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["WANT", "IN_PROGRESS", "COMPLETED", "DROPPED"],
+          "description": "Watchlist or consumption status."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the item is starred as a favorite."
+        },
+        "releaseAlert": {
+          "type": "boolean",
+          "description": "Whether the user enabled new release alerts for this item."
+        },
+        "userRating": {
+          "type": "number",
+          "description": "Personal rating from 0.0 to 5.0."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Backlog priority."
+        },
+        "recommendedBy": {
+          "type": "string",
+          "description": "Person or source who recommended this item."
+        },
+        "personalNote": {
+          "type": "string",
+          "description": "Personal note explaining why to watch, read, listen, or play."
+        },
+        "moods": {
+          "type": "array",
+          "description": "Bounded mood tags for smart filtering and roulette (max 10)."
+        },
+        "progressCurrent": {
+          "type": "integer",
+          "description": "Current progress unit (episodes, pages, hours, or tracks)."
+        },
+        "progressTotal": {
+          "type": "integer",
+          "description": "Total progress units if known."
+        },
+        "seasonCurrent": {
+          "type": "integer",
+          "description": "Current season number for TV series."
+        },
+        "rewatchCount": {
+          "type": "integer",
+          "description": "Number of re-watches, re-reads, or replays."
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated runtime or completion duration in minutes."
+        },
+        "customListIds": {
+          "type": "array",
+          "description": "IDs of custom lists containing this item (max 30)."
+        },
+        "releaseDateLabel": {
+          "type": "string",
+          "description": "Human-readable upcoming release date label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "mediaId",
+        "mediaType",
+        "title",
+        "creator",
+        "overview",
+        "releaseYear",
+        "posterUrl",
+        "backdropUrl",
+        "trailerUrl",
+        "communityRating",
+        "genres",
+        "platforms",
+        "status",
+        "favorite",
+        "releaseAlert",
+        "userRating",
+        "priority",
+        "recommendedBy",
+        "personalNote",
+        "moods",
+        "progressCurrent",
+        "progressTotal",
+        "seasonCurrent",
+        "rewatchCount",
+        "estimatedMinutes",
+        "customListIds",
+        "releaseDateLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomMediaList": {
+      "title": "CustomMediaList",
+      "description": "A user-created custom collection for organizing media across formats.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the custom list."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description or theme of the list."
+        },
+        "accentHex": {
+          "type": "string",
+          "description": "Hex accent color tag for visual identification."
+        },
+        "iconKey": {
+          "type": "string",
+          "description": "Icon identifier key."
+        },
+        "mediaFilter": {
+          "type": "string",
+          "enum": ["ALL", "MOVIE", "SERIES", "BOOK", "MUSIC", "GAME"],
+          "description": "Primary media focus of the list."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on updates."
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "accentHex",
+        "iconKey",
+        "mediaFilter",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User subscription platforms, region code, theme mode, and notification preferences.",
+      "type": "object",
+      "properties": {
+        "subscribedPlatforms": {
+          "type": "array",
+          "description": "List of user-owned streaming, reading, music, and gaming subscriptions (max 40)."
+        },
+        "regionCode": {
+          "type": "string",
+          "description": "ISO country code for streaming availability (e.g. ES, US, MX)."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["SYSTEM", "DARK", "LIGHT"],
+          "description": "App color theme preference."
+        },
+        "releaseNotificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether local release notifications are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on updates."
+        }
+      },
+      "required": [
+        "subscribedPlatforms",
+        "regionCode",
+        "themeMode",
+        "releaseNotificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/libraryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/LibraryEntry" },
+      "description": "Per-user saved media catalog items, watchlists, notes, ratings, and progress."
+    },
+    "/users/{userId}/customLists/{listId}": {
+      "schema": { "$ref": "#/entities/CustomMediaList" },
+      "description": "Per-user custom themed lists."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Per-user subscriptions, streaming region, theme, and alert preferences."
+    }
+  }
+}

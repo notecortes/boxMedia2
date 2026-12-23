@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">boxMedia</string>
+    <string name="tagline_editorial">Tu universo de cine, series, libros, música y videojuegos en un solo lugar.</string>
+    <string name="sign_in_google">Continuar con Google</string>
+    <string name="sign_in_sync_note">Sincroniza tus listas, notas de recomendación y copias de seguridad en la nube.</string>
+    <string name="nav_explore">Explorar</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_releases">Estrenos</string>
+    <string name="nav_insights">IA &amp; Stats</string>
+    <string name="nav_profile">Ajustes</string>
+    <string name="search_placeholder">Buscar películas, series, libros, música o juegos…</string>
+    <string name="only_my_platforms">Solo mis plataformas</string>
+    <string name="watch_trailer">Ver tráiler / avance</string>
+    <string name="where_to_watch">Dónde verlo o conseguirlo</string>
+    <string name="recommendation_note_title">Nota y quién te lo recomendó</string>
+    <string name="recommended_by_label">Recomendado por</string>
+    <string name="personal_note_label">Por qué quiero verlo / leerlo / jugarlo</string>
+    <string name="roulette_button">¿Qué disfruto hoy?</string>
+    <string name="ai_generate_button">Generar recomendaciones IA</string>
+    <string name="backup_export_json">Exportar backup JSON</string>
+    <string name="backup_import_json">Restaurar desde JSON</string>
+    <string name="notification_channel_releases">Estrenos de boxMedia</string>
+    <string name="notification_channel_releases_desc">Alertas sobre nuevos estrenos y lanzamientos seguidos en boxMedia.</string>
+    <string name="cd_back">Volver</string>
+    <string name="cd_favorite">Marcar favorito</string>
+    <string name="cd_release_alert">Activar alerta de estreno</string>
+    <string name="cd_clear_search">Limpiar búsqueda</string>
+    <string name="cd_add_list">Crear lista personalizada</string>
+    <string name="cd_poster">Portada de %1$s</string>
+</resources>

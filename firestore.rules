@@ -1,0 +1,205 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidMediaType(value) {
+      return value is string && value in ['MOVIE', 'SERIES', 'BOOK', 'MUSIC', 'GAME'];
+    }
+
+    function isValidStatus(value) {
+      return value is string && value in ['WANT', 'IN_PROGRESS', 'COMPLETED', 'DROPPED'];
+    }
+
+    function isValidPriority(value) {
+      return value is string && value in ['LOW', 'MEDIUM', 'HIGH'];
+    }
+
+    function isValidThemeMode(value) {
+      return value is string && value in ['SYSTEM', 'DARK', 'LIGHT'];
+    }
+
+    function isValidLibraryEntry(data) {
+      return data.mediaId is string && data.mediaId.size() >= 1 && data.mediaId.size() <= 128 &&
+             isValidMediaType(data.mediaType) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 300 &&
+             data.creator is string && data.creator.size() <= 200 &&
+             data.overview is string && data.overview.size() <= 2000 &&
+             data.releaseYear is string && data.releaseYear.size() <= 20 &&
+             data.posterUrl is string && data.posterUrl.size() <= 600 &&
+             data.backdropUrl is string && data.backdropUrl.size() <= 600 &&
+             data.trailerUrl is string && data.trailerUrl.size() <= 600 &&
+             data.communityRating is number && data.communityRating >= 0 && data.communityRating <= 10 &&
+             isBoundedStringList(data.genres, 12) &&
+             isBoundedStringList(data.platforms, 20) &&
+             isValidStatus(data.status) &&
+             data.favorite is bool &&
+             data.releaseAlert is bool &&
+             data.userRating is number && data.userRating >= 0 && data.userRating <= 5 &&
+             isValidPriority(data.priority) &&
+             data.recommendedBy is string && data.recommendedBy.size() <= 120 &&
+             data.personalNote is string && data.personalNote.size() <= 1200 &&
+             isBoundedStringList(data.moods, 10) &&
+             data.progressCurrent is int && data.progressCurrent >= 0 && data.progressCurrent <= 100000 &&
+             data.progressTotal is int && data.progressTotal >= 0 && data.progressTotal <= 100000 &&
+             data.seasonCurrent is int && data.seasonCurrent >= 0 && data.seasonCurrent <= 200 &&
+             data.rewatchCount is int && data.rewatchCount >= 0 && data.rewatchCount <= 500 &&
+             data.estimatedMinutes is int && data.estimatedMinutes >= 0 && data.estimatedMinutes <= 100000 &&
+             isBoundedStringList(data.customListIds, 30) &&
+             data.releaseDateLabel is string && data.releaseDateLabel.size() <= 40;
+    }
+
+    function libraryEntryKeys() {
+      return [
+        'mediaId', 'mediaType', 'title', 'creator', 'overview', 'releaseYear',
+        'posterUrl', 'backdropUrl', 'trailerUrl', 'communityRating', 'genres',
+        'platforms', 'status', 'favorite', 'releaseAlert', 'userRating',
+        'priority', 'recommendedBy', 'personalNote', 'moods', 'progressCurrent',
+        'progressTotal', 'seasonCurrent', 'rewatchCount', 'estimatedMinutes',
+        'customListIds', 'releaseDateLabel', 'createdAt', 'updatedAt'
+      ];
+    }
+
+    function libraryEntryMutableKeys() {
+      return [
+        'title', 'creator', 'overview', 'releaseYear',
+        'posterUrl', 'backdropUrl', 'trailerUrl', 'communityRating', 'genres',
+        'platforms', 'status', 'favorite', 'releaseAlert', 'userRating',
+        'priority', 'recommendedBy', 'personalNote', 'moods', 'progressCurrent',
+        'progressTotal', 'seasonCurrent', 'rewatchCount', 'estimatedMinutes',
+        'customListIds', 'releaseDateLabel', 'updatedAt'
+      ];
+    }
+
+    function isValidCustomList(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.description is string && data.description.size() <= 400 &&
+             data.accentHex is string && data.accentHex.size() >= 4 && data.accentHex.size() <= 12 &&
+             data.iconKey is string && data.iconKey.size() >= 1 && data.iconKey.size() <= 40 &&
+             data.mediaFilter is string && data.mediaFilter in ['ALL', 'MOVIE', 'SERIES', 'BOOK', 'MUSIC', 'GAME'];
+    }
+
+    function customListKeys() {
+      return ['name', 'description', 'accentHex', 'iconKey', 'mediaFilter', 'createdAt', 'updatedAt'];
+    }
+
+    function customListMutableKeys() {
+      return ['name', 'description', 'accentHex', 'iconKey', 'mediaFilter', 'updatedAt'];
+    }
+
+    function isValidPreferences(data) {
+      return isBoundedStringList(data.subscribedPlatforms, 40) &&
+             data.regionCode is string && data.regionCode.size() >= 2 && data.regionCode.size() <= 5 &&
+             isValidThemeMode(data.themeMode) &&
+             data.releaseNotificationsEnabled is bool;
+    }
+
+    function preferencesKeys() {
+      return ['subscribedPlatforms', 'regionCode', 'themeMode', 'releaseNotificationsEnabled', 'createdAt', 'updatedAt'];
+    }
+
+    function preferencesMutableKeys() {
+      return ['subscribedPlatforms', 'regionCode', 'themeMode', 'releaseNotificationsEnabled', 'updatedAt'];
+    }
+
+    match /users/{userId} {
+      match /libraryItems/{itemId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(itemId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         incoming().keys().hasAll(libraryEntryKeys()) &&
+                         incoming().keys().hasOnly(libraryEntryKeys()) &&
+                         incoming().createdAt is timestamp &&
+                         incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         isValidLibraryEntry(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         isValidLibraryEntry(incoming()) &&
+                         incoming().mediaId == existing().mediaId &&
+                         incoming().mediaType == existing().mediaType &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(libraryEntryMutableKeys());
+      }
+
+      match /customLists/{listId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(listId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(listId) &&
+                         incoming().keys().hasAll(customListKeys()) &&
+                         incoming().keys().hasOnly(customListKeys()) &&
+                         incoming().createdAt is timestamp &&
+                         incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         isValidCustomList(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(listId) &&
+                         isValidCustomList(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(customListMutableKeys());
+      }
+
+      match /preferences/{prefId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(prefId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(prefId) &&
+                         incoming().keys().hasAll(preferencesKeys()) &&
+                         incoming().keys().hasOnly(preferencesKeys()) &&
+                         incoming().createdAt is timestamp &&
+                         incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         isValidPreferences(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(prefId) &&
+                         isValidPreferences(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(preferencesMutableKeys());
+      }
+    }
+  }
+}
